@@ -1,3 +1,0 @@
-# Welcome to the recipe-box wiki!
-
-Setting up Angular18 app with Jest, Tailwind CSS and Spartan-NG
