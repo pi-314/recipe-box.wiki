@@ -408,6 +408,8 @@ npm i @spartan-ng/ui-core
 .Edit `_<NgWsRoot>_/tailwind.config.ts`
 [source,typescript]
 ----
+import type { Config } from 'tailwindcss'
+
 export default {
   presets: [require('@spartan-ng/ui-core/hlm-tailwind-preset')],  // <- add this
   content: [
@@ -418,7 +420,7 @@ export default {
     extend: {},
   },
   plugins: [],
-}
+} satisfies Config;
 ----
 
 === 3. Patch the main `styles.css` file with the definitions of the chosen color theme (interactive):
