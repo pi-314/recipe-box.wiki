@@ -182,35 +182,17 @@ For more details: https://alfredo-perez.dev/setup-jest-in-angular-18
 We will replace Karma, which is set up by default, with Jest.
 
 .Uninstall Karma:
-[shell]
+[source,bash]
 ----
 npm uninstall karma \
     karma-chrome-launcher \
     karma-coverage \
     karma-jasmine \
     karma-jasmine-html-reporter \
+    jasmine-core \
     @types/jasmine
 ----
-
-.Install Jest:
-[shell]
-----
-npm install --save-dev \
-    jest \
-    @types/jest \
-    @jest/globals \
-    jest-preset-angular \
-    ts-node
-----
-Note: we need ‘ts-node’ since we’re going to use the `.ts` based configuration file syntax.
-
-(Optional) If migrating an existent project, at this step you may also remove all orphan Karma related files, i.e. `rm ./karma.conf.js ./src/test.ts`
-
-
-=== Configure Jest
-
-==== 1. Add `tsconfig.spec.json` file (at the workspace-level!)
-
+ 
 .`_<NgWsRoot>_/tsconfig.spec.json`
 [source,json]
 ----
