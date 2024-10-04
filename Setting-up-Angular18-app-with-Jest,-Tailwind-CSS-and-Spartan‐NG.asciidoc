@@ -406,14 +406,6 @@ export default {
 } satisfies Config;
 ----
 
-To fix the ts(7016) warning, add the missing module declaration for the "@spartan-ng/ui-core/hlm-tailwind-preset".
-
-.Create new file `_<NgWsRoot>_/libs/spartan/hlm-tailwind-preset.d.ts`:
-[source,typescript]
-----
-declare module '@spartan-ng/ui-core/hlm-tailwind-preset';
-----
-
 === 3. Patch the main `styles.css` file with the definitions of the chosen color theme (interactive):
 [source shell]
 ----
