@@ -390,19 +390,28 @@ npm i @spartan-ng/ui-core
 .Edit `_<NgWsRoot>_/tailwind.config.ts`
 [source,typescript]
 ----
-import type { Config } from 'tailwindcss'
+import type { Config } from "tailwindcss";
+import { hlmPreset } from "@spartan-ng/ui-core/hlm-tailwind-preset";
 
 export default {
-  presets: [require('@spartan-ng/ui-core/hlm-tailwind-preset')],  // <- add this
+  presets: [hlmPreset],
   content: [
     './projects/**/*.{html,ts}',
-    './libs/spartan/**/*.{html,ts}',  // <- add this
+    './libs/spartan/**/*.{html,ts}',
   ],
   theme: {
     extend: {},
   },
   plugins: [],
 } satisfies Config;
+----
+
+To fix the ts(7016) warning, add the missing module declaration for the "@spartan-ng/ui-core/hlm-tailwind-preset".
+
+.Create new file `_<NgWsRoot>_/libs/spartan/hlm-tailwind-preset.d.ts`:
+[source,typescript]
+----
+declare module '@spartan-ng/ui-core/hlm-tailwind-preset';
 ----
 
 === 3. Patch the main `styles.css` file with the definitions of the chosen color theme (interactive):
