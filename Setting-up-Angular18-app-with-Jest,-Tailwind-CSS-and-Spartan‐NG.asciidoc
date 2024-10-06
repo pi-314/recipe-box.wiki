@@ -160,8 +160,8 @@ UPDATE package.json (1035 bytes)
 
 == Setup ESLint
 
-.Add ESLint (interactive, just follow the Angular CLI instructions, then test it):
-[shell]
+.Add ESLint (interactive, just follow the Angular CLI instructions then test):
+[source, shell]
 ----
 ❯ ng lint
 ...
@@ -171,6 +171,12 @@ UPDATE package.json (1035 bytes)
 Linting "recipe-box"...
 
 All files pass linting.
+----
+
+.Install ESLint JS Types (missing by default):
+[source, shell]
+----
+npm i --save-dev @types/eslint__js
 ----
 
 == Replace Karma with Jest
